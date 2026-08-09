@@ -39,5 +39,5 @@ def verify_k_anonymity(data, quasi_identifiers, k_target):
     """
     group_sizes = data.groupby(quasi_identifiers, observed=True).size()
     min_group_size = group_sizes.min()
-    satisfied = min_group_size >= k_target
+    satisfied = bool(min_group_size >= k_target)
     return min_group_size, satisfied
